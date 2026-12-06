@@ -177,6 +177,7 @@ def main():
         predictions, sector_gaps = run_all_sectors(weekly_postings, window_name)
         test_name = f"Ridge (rates only), window {window_name}: {training_start} to {training_end}, first 52 weeks"
         summary_rows.append(compare_exposure_groups(sector_gaps, "gap_percent", test_name))
+        
         if window_name == config.MAIN_TRAINING_WINDOW:
             predictions.to_csv(config.OUTPUTS_DIR / "counterfactual_predictions.csv", index=False)
             sector_gaps.to_csv(config.OUTPUTS_DIR / "sector_gaps.csv", index=False)
