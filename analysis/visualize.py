@@ -30,7 +30,7 @@ POSTINGS_AXIS_LABEL = "Job postings index (Feb 2020 = 100)"
 
 def apply_chart_style():
     plt.rcParams.update({
-        "font.family": ["Segoe UI", "DejaVu Sans"],
+        "font.family": ["DejaVu Sans"],
         "font.size": 10,
         "text.color": TEXT_COLOR,
         "axes.labelcolor": SECONDARY_TEXT_COLOR,
