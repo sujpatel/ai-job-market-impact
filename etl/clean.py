@@ -65,6 +65,25 @@ def build_weekly_ai_share():
     return ai_share.set_index("date").resample("W-SUN").mean().dropna().reset_index()
 
 
+def build_sector_exposure_scores():
+    occupation_scores = pd.read_csv(config.OCCUPATION_EXPOSURE_FILE)
+    occupation_codes = occupation_scores["O*NET-SOC Code"]
+    sector_rows = []
+    for sector_name, code_prefixes in config.SECTOR_TO_OCCUPATION_CODES.items():
+        matched_occupations = occupation_scores[occupation_codes.str.startswith(tuple(code_prefixes))]
+        assert len(matched_occupations) > 0, f"No occupations matched for {sector_name}"
+        sector_rows.append({
+            "sector": sector_name,
+            "matched_occupations": len(matched_occupations),
+            "exposure_score": matched_occupations[config.EXPOSURE_SCORE_COLUMN].mean(),
+        })
+    sector_exposure = pd.DataFrame(sector_rows)
+    sector_exposure["exposure"] = pd.qcut(
+        sector_exposure["exposure_score"].rank(method="first"), 3, labels=config.EXPOSURE_GROUP_LABELS
+    ).astype(str)
+    return sector_exposure.sort_values("exposure_score", ascending=False).reset_index(drop=True)
+
+
 def check_weekly_postings(weekly_postings):
     weeks_per_sector = weekly_postings.groupby("sector").size()
     assert weeks_per_sector.nunique() == 1, "Sectors have different numbers of weeks"
@@ -77,7 +96,10 @@ def main():
 
     weekly_postings = resample_to_weekly(load_daily_postings())
     weekly_postings = add_fed_rate(weekly_postings, load_monthly_fed_rate())
-    weekly_postings["exposure"] = weekly_postings["sector"].map(config.get_exposure_label)
+    sector_exposure = build_sector_exposure_scores()
+    sector_exposure.to_csv(config.SECTOR_EXPOSURE_FILE, index=False)
+    assert set(sector_exposure["sector"]) == set(weekly_postings["sector"]), "Exposure mapping does not cover every sector"
+    weekly_postings = weekly_postings.merge(sector_exposure[["sector", "exposure_score", "exposure"]], on="sector")
     weekly_postings["post_chatgpt"] = weekly_postings["date"] >= pd.Timestamp(config.CHATGPT_RELEASE_DATE)
     weekly_postings = weekly_postings.sort_values(["sector", "date"]).reset_index(drop=True)
     weeks_per_sector = check_weekly_postings(weekly_postings)

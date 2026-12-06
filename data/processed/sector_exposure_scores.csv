@@ -1,0 +1,48 @@
+sector,matched_occupations,exposure_score,exposure
+Customer Service,1,0.7045454545454546,high
+Data & Analytics,8,0.6354766881437046,high
+Administrative Assistance,4,0.5984710672210672,high
+Software Development,4,0.594838056680162,high
+Sales,5,0.5807990134487412,high
+Medical Information,3,0.5670615468409586,high
+"IT Infrastructure, Operations & Support",5,0.561048822451748,high
+IT Systems & Solutions,4,0.5527590482833449,high
+Marketing,4,0.5524391065353823,high
+Social Science,15,0.5408499486073207,high
+Insurance,4,0.5080519480519481,high
+Banking & Finance,8,0.5042170122762227,high
+Human Resources,3,0.5014687100893997,high
+Media & Communications,16,0.4941859097465715,high
+Logistic Support,8,0.49380209072208825,high
+Scientific Research & Development,43,0.4752640040818497,high
+Industrial Engineering,6,0.4694798610000177,middle
+Civil Engineering,4,0.4602272727272727,middle
+Education & Instruction,42,0.44329947878322057,middle
+Architecture,3,0.43955120359037125,middle
+Mechanical Engineering,5,0.42653491784310626,middle
+Hospitality & Tourism,5,0.4173049052396879,middle
+Accounting,2,0.4169767441860465,middle
+Legal,7,0.41342412553281777,middle
+Pharmacy,2,0.41323529411764703,middle
+Management,4,0.410042735042735,middle
+Electrical Engineering,4,0.4080242356376513,middle
+Project Management,1,0.4,middle
+Retail,3,0.37371122652640393,middle
+Community & Social Service,12,0.3641090164961476,middle
+Childcare,3,0.3305009555009555,middle
+Physicians & Surgeons,25,0.3228359943779405,low
+Nursing,8,0.29691549731783096,low
+Arts & Entertainment,24,0.2961704233822827,low
+Therapy,6,0.28419152022226746,low
+Security & Public Safety,26,0.28003423395926424,low
+Driving,5,0.20256410256410257,low
+Aviation,5,0.19110696517412934,low
+Personal Care & Home Health,2,0.18589743589743585,low
+Medical Technician,9,0.16365888379953714,low
+Dental,3,0.1395833333333333,low
+Food Preparation & Service,16,0.1319858468376382,low
+Installation & Maintenance,50,0.09909723011954359,low
+Loading & Stocking,4,0.09316205533596837,low
+Production & Manufacturing,107,0.0772604070637032,low
+Construction,33,0.04388186759790415,low
+Cleaning & Sanitation,2,0.0433006535947712,low
