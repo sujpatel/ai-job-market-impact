@@ -6,6 +6,8 @@ Looks at whether job postings in sectors more exposed to AI dropped more than ot
 
 ## How to run
 
+Requires Python 3.11+
+
 ```
 pip install -r requirements.txt
 python run_all.py
