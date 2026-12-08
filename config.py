@@ -23,18 +23,23 @@ GAP_MEASUREMENT_WEEKS = 52
 VALIDATION_WEEKS = 12
 MAIN_TRAINING_WINDOW = "A"
 BASELINE_WEEKS = 12
+
+# I picked this fake "event" date before ChatGPT existed. Any high-vs-low gap after it shows trends that were already happening.
 PLACEBO_DATE = "2022-06-01"
 FORECAST_TRAINING_WEEKS = 52
 FORECAST_HORIZON_WEEKS = {"6_months": 26, "12_months": 52}
 
+# I use window A (starting in 2021) to skip the COVID crash, and window B (all pre-ChatGPT data) as a robustness check.
 TRAINING_WINDOWS = {
     "A": ("2021-01-01", "2022-11-29"),
     "B": ("2020-02-01", "2022-11-29"),
 }
 
+# I use the human-rated exposure score from Eloundou et al. and split sectors into thirds: low, middle, high.
 EXPOSURE_SCORE_COLUMN = "human_rating_beta"
 EXPOSURE_GROUP_LABELS = ["low", "middle", "high"]
 
+# I matched each Indeed sector to O*NET occupation codes (or prefixes) by hand. A sector's score is the average of its matched occupations.
 SECTOR_TO_OCCUPATION_CODES = {
     "Accounting": ["13-2011", "43-3031"],
     "Administrative Assistance": ["43-6011", "43-6014", "43-4171", "43-9061"],
