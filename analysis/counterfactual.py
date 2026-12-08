@@ -1,3 +1,14 @@
+'''
+This is the main analysis. It estimates how much AI-exposed sectors changed after ChatGPT.
+- Baseline: before/after comparison of high vs. low exposure sectors
+- Main result: placebo test at a fake date (June 1, 2022), subtracted from the real ChatGPT comparison
+- Secondary: per-sector Ridge regression with interest rate as input, trained on pre-ChatGPT data
+Groups are compared with Welch's t-test
+It reads data/processed/weekly_sectors.csv
+It writes outputs/results_summary.csv, direct_comparison.csv, sector_gaps.csv, counterfactual_predictions.csv
+'''
+
+
 import sys
 from pathlib import Path
 

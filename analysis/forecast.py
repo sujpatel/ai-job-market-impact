@@ -1,3 +1,12 @@
+'''
+This forecasts each sector 6 and 12 months ahead.
+Fits a Ridge model on the most recent 52 weeks (time trend + interest rate), holding the rate at its latest value.
+These are simple trend projections and not confident predictions.
+It reads data/processed/weekly_sectors.csv
+It writes outputs/forecasts.csv
+'''
+
+
 import sys
 from pathlib import Path
 

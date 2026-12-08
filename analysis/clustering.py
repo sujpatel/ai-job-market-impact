@@ -1,3 +1,11 @@
+'''
+This groups sectors by the shape of their postings over time, without using AI exposure labels.
+It standardizes each sector's history, reduces it to 2 dimensions with PCA, then clusters with K-Means.
+It reads data/processed/weekly_sectors.csv
+It writes outputs/clusters.csv
+'''
+
+
 import sys
 from pathlib import Path
 

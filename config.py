@@ -1,3 +1,8 @@
+'''
+These are the settings shared by every script. It includes file paths, key dates, model settings, and the sector-to-occupation mapping.
+'''
+
+
 from pathlib import Path
 
 PROJECT_DIR = Path(__file__).resolve().parent

@@ -1,3 +1,10 @@
+'''
+Cleans and merges the raw data. 
+It reads data/raw/ (Indeed postings, Indeed AI tracker, FRED interest rate, Eloundou scores)
+It writes data/processed/weekly_sectors.csv, sector_exposure_scores.csv, ai_share_weekly.csv
+'''
+
+
 import sys
 from pathlib import Path
 

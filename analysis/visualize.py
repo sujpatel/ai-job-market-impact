@@ -1,3 +1,10 @@
+'''
+This creates all charts (chart1 to chart6) from the processed data and results.
+It reads data/processed/ and outputs/ CSVs
+It writes outputs/chart1_... through chart6_... (.png)
+'''
+
+
 import sys
 from pathlib import Path
 
@@ -145,16 +152,16 @@ def chart_actual_vs_predicted(weekly_postings, predictions):
     save_chart(figure, "chart4_actual_vs_predicted.png")
 
 
-def chart_sector_ranking(sector_gaps):
-    ranked = sector_gaps.sort_values("gap_percent")
+def chart_sector_ranking(direct_results):
+    ranked = direct_results.sort_values("change_beyond_placebo")
     figure, axis = plt.subplots(figsize=(8, 12))
-    sns.barplot(data=ranked, y="sector", x="gap_percent", hue="exposure", hue_order=["high", "middle", "low"],
+    sns.barplot(data=ranked, y="sector", x="change_beyond_placebo", hue="exposure", hue_order=["high", "middle", "low"],
                 palette=EXPOSURE_COLORS, dodge=False, saturation=1, ax=axis, edgecolor="white", linewidth=0.5)
     axis.axvline(0, color=AXIS_COLOR, linewidth=1)
     axis.grid(axis="y", visible=False)
-    axis.set_xlabel("Gap vs. prediction in first year after ChatGPT (%)")
+    axis.set_xlabel("Change after ChatGPT minus change after placebo date (percentage points, 26 weeks)")
     axis.set_ylabel("")
-    axis.set_title("5. Sectors ranked by change beyond the Ridge prediction", loc="left")
+    axis.set_title("5. Sectors ranked by change beyond pre-existing trend (placebo-adjusted)", loc="left")
     handles, labels = axis.get_legend_handles_labels()
     axis.legend(handles, [f"{label.capitalize()} AI exposure" for label in labels], loc="lower left")
     save_chart(figure, "chart5_sector_ranking.png")
@@ -188,14 +195,14 @@ def main():
     weekly_postings = pd.read_csv(config.WEEKLY_POSTINGS_FILE, parse_dates=["date"])
     weekly_ai_share = pd.read_csv(config.WEEKLY_AI_SHARE_FILE, parse_dates=["date"])
     predictions = pd.read_csv(config.OUTPUTS_DIR / "counterfactual_predictions.csv", parse_dates=["date"])
-    sector_gaps = pd.read_csv(config.OUTPUTS_DIR / "sector_gaps.csv")
+    direct_results = pd.read_csv(config.OUTPUTS_DIR / "direct_comparison.csv")
     clusters = pd.read_csv(config.OUTPUTS_DIR / "clusters.csv")
 
     chart_postings_over_time(weekly_postings)
     chart_high_vs_low(weekly_postings)
     chart_ai_mentions(weekly_ai_share)
     chart_actual_vs_predicted(weekly_postings, predictions)
-    chart_sector_ranking(sector_gaps)
+    chart_sector_ranking(direct_results)
     chart_pca_clusters(clusters)
 
 

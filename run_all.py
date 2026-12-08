@@ -1,3 +1,14 @@
+'''
+This runs the whole project in this order:
+1. etl/clean.py (cleans and merges the raw data)
+2. analysis/counterfactual.py (main analysis: baseline, placebo test, Ridge)
+3. analysis/forecast.py (6 and 12 month forecasts)
+4. analysis/clustering.py (PCA + K-means clustering)
+5. analysis/visualize.py (makes all the charts)
+all of the results are saved to outputs 
+'''
+
+
 import subprocess
 import sys
 from pathlib import Path
