@@ -1,6 +1,7 @@
 # Measuring AI's Impact on the Job Market by Sector
 
-CS 439 Intro to Data Science, Fall 2026, final project. Sujay Patel (individual project).
+CS 439 Intro to Data Science, Fall 2026, final project. 
+Sujay Patel (individual project).
 
 This project measures how much job postings in AI-exposed sectors changed after ChatGPT was released (Nov 30, 2022), and how much of that change goes beyond trends that were already happening before ChatGPT.
 
