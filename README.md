@@ -67,4 +67,3 @@ Charts:
 - Eloundou, T., Manning, S., Mishkin, P., & Rock, D. (2024). GPTs are GPTs: Labor market impact potential of LLMs. *Science*.
 - Indeed Hiring Lab. Job Postings Tracker and AI Tracker. https://github.com/hiring-lab
 - Federal Reserve Bank of St. Louis. Federal Funds Effective Rate (FEDFUNDS). https://fred.stlouisfed.org/series/FEDFUNDS
-- Claude (Anthropic) was used for planning, code assistance, and drafting.
